@@ -4416,10 +4416,10 @@
       if (d.location) document.getElementById('location').value = d.location;
       if (d.contractNo) document.getElementById('contractNo').value = d.contractNo;
       if (d.serviceProvided) document.getElementById('serviceProvided').value = d.serviceProvided;
-      // User requested: make October as fixed
+      // User requested: make November as fixed
       const sel = document.getElementById('reportMonth');
       for (let i = 0; i < sel.options.length; i++) {
-        if (sel.options[i].value.toLowerCase() === 'october' || sel.options[i].text.toLowerCase() === 'october') {
+        if (sel.options[i].value.toLowerCase() === 'november' || sel.options[i].text.toLowerCase() === 'november') {
           sel.selectedIndex = i; break;
         }
       }
@@ -4563,13 +4563,13 @@
         injectKpiSection(d.kpiAssessment);
       }
 
-      // ===== AUTO-HIGHLIGHT MONTH — fixed to October, then sync PPM table =====
+      // ===== AUTO-HIGHLIGHT MONTH — fixed to November, then sync PPM table =====
       (function autoHighlightMonth() {
         const hlChk = document.getElementById('highlight-month-chk');
         if (hlChk) hlChk.checked = true;
         const radios = document.querySelectorAll('input[name="hlm"]');
-        radios.forEach(r => { r.checked = (r.value === 'October'); });
-        // Rebuild PPM table from Annual table for October
+        radios.forEach(r => { r.checked = (r.value === 'November'); });
+        // Rebuild PPM table from Annual table for November
         syncPpmTable();
       })();
 
