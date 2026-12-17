@@ -1664,11 +1664,11 @@
                   <option>May</option>
                   <option>June</option>
                   <option>July</option>
-                  <option selected>August</option>
+                  <option>August</option>
                   <option>September</option>
                   <option>October</option>
                   <option>November</option>
-                  <option>December</option>
+                  <option selected>December</option>
                 </select>
               </div>
               <div class="form-group"><label>Year</label><input type="number" id="reportYear" value="2026"></div>
@@ -1720,7 +1720,7 @@
                         onchange="syncRadioMonth(this)"><br>O</th>
                     <th class="month-header" title="Highlight Nov"><input type="radio" name="hlm" value="November"
                         onchange="syncRadioMonth(this)"><br>N</th>
-                    <th class="month-header" title="Highlight Dec"><input type="radio" name="hlm" value="December"
+                    <th class="month-header" title="Highlight Dec"><input type="radio" name="hlm" value="December" checked
                         onchange="syncRadioMonth(this)"><br>D</th>
                     <th style="width:30px"></th>
                   </tr>
@@ -2189,6 +2189,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       initAnnualTable();
       initPpmTable();
+      syncPpmTable();
       renderExtraTasks();
       renderReactiveTasks();
       renderConstraints();
@@ -4416,10 +4417,10 @@
       if (d.location) document.getElementById('location').value = d.location;
       if (d.contractNo) document.getElementById('contractNo').value = d.contractNo;
       if (d.serviceProvided) document.getElementById('serviceProvided').value = d.serviceProvided;
-      // User requested: make November as fixed
+      // User requested: make December as fixed
       const sel = document.getElementById('reportMonth');
       for (let i = 0; i < sel.options.length; i++) {
-        if (sel.options[i].value.toLowerCase() === 'november' || sel.options[i].text.toLowerCase() === 'november') {
+        if (sel.options[i].value.toLowerCase() === 'december' || sel.options[i].text.toLowerCase() === 'december') {
           sel.selectedIndex = i; break;
         }
       }
@@ -4563,13 +4564,13 @@
         injectKpiSection(d.kpiAssessment);
       }
 
-      // ===== AUTO-HIGHLIGHT MONTH — fixed to November, then sync PPM table =====
+      // ===== AUTO-HIGHLIGHT MONTH — fixed to December, then sync PPM table =====
       (function autoHighlightMonth() {
         const hlChk = document.getElementById('highlight-month-chk');
         if (hlChk) hlChk.checked = true;
         const radios = document.querySelectorAll('input[name="hlm"]');
-        radios.forEach(r => { r.checked = (r.value === 'November'); });
-        // Rebuild PPM table from Annual table for November
+        radios.forEach(r => { r.checked = (r.value === 'December'); });
+        // Rebuild PPM table from Annual table for December
         syncPpmTable();
       })();
 
